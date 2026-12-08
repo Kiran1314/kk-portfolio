@@ -1,0 +1,30 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg:#0B0F19; --fg:#F8FAFC; --muted:#94A3B8; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.1); --mesh-rgb:34,211,238; --mesh-accent-rgb:249,115,22; }
+:root.light { --bg:#F8FAFC; --fg:#0B0F19; --muted:#475569; --card:rgba(11,15,25,.04); --line:rgba(11,15,25,.12); --mesh-rgb:8,145,178; --mesh-accent-rgb:234,88,12; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { background:var(--bg); color:var(--fg); isolation:isolate; }
+.glass { background:var(--card); border:1px solid var(--line); backdrop-filter:blur(12px); border-radius:1rem; }
+.contact-select, .contact-select option { color:var(--fg); }
+.contact-select option { background:var(--bg); }
+.pill { border:1px solid var(--line); border-radius:999px; padding:.3rem .8rem; font-size:.85rem; transition:all .2s; }
+.pill:hover { border-color:#F97316; color:#F97316; transform:translateY(-2px); }
+.btn { display:inline-block; border-radius:.6rem; padding:.7rem 1.3rem; font-weight:600; transition:transform .2s, background .2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn-primary { background:#F97316; color:#0B0F19; }
+.btn-ghost { border:1px solid var(--line); }
+.btn-ghost:hover { border-color:#22D3EE; }
+:focus-visible { outline:2px solid #22D3EE; outline-offset:3px; }
+@keyframes rise { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:none; } }
+.rise { animation:rise .7s ease both; }
+.particle-mesh { position:fixed; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; opacity:.82; }
+:root.light .particle-mesh { opacity:.55; }
+html.reveal-ready [data-reveal] {
+  opacity:0;
+  transform:translate3d(0,24px,0) scale(.985);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);
+}
+html.reveal-ready [data-reveal].is-visible { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { *, .rise { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+@media (prefers-reduced-motion:reduce) {
+  html.reveal-ready [data-reveal] { opacity:1; transform:none; }
+}
